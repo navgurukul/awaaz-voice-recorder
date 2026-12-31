@@ -20,7 +20,8 @@ bin=$(echo "$ANDROID_NDK_HOME"/toolchains/llvm/prebuilt/*/bin)
 rustup target add aarch64-linux-android thumbv7neon-linux-androideabi x86_64-linux-android
 # Only the C functions are visible; everything unused is dropped.
 echo '{ global: tinyasr_*; tinylid_*; local: *; };' > "$src/exports.map"
-export CARGO_TARGET_DIR="$src/target" CARGO_PROFILE_RELEASE_TRIM_PATHS=all
+# No folder names of the building computer inside the libraries.
+export CARGO_TARGET_DIR="$src/target" RUSTFLAGS="--remap-path-prefix=$src=tinyasr --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=cargo"
 build() { # <rust target> <clang prefix> <android abi>
   (cd "$src" && cargo rustc --release --features c-api --target "$1" --crate-type staticlib)
   mkdir -p "$out/$3"
