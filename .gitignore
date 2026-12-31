@@ -1,0 +1,13 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+release-builds/
+/build-out/
+app/.cxx/
+app/libs/
+prompts-for-learning.md
+app/google-services.json
+prompts-for-learning.md
